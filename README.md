@@ -1,36 +1,66 @@
 # rabbitmq_ktor
 
-This project was created using the [Ktor Project Generator](https://start.ktor.io).
+Eine Kotlin-/Ktor-Beispielanwendung, die Versandnachrichten über RabbitMQ veröffentlicht und optional konsumiert. Die Nachrichten werden mit kotlinx.serialization als JSON verarbeitet.
 
-Here are some useful links to get you started:
+## Voraussetzungen
 
-* [Ktor Documentation](https://ktor.io/docs/home.html)
-* [Ktor GitHub page](https://github.com/ktorio/ktor)
-* [Ktor Slack chat](https://app.slack.com/client/T09229ZC6/C0A974TJ9). [Request an invite](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up).
+- JDK 21
+- Docker und Docker Compose für RabbitMQ
 
-## Features
+## Start
 
-Here's a list of features included in this project:
+1. Erstelle die Datei `docker/.env` mit Zugangsdaten, die zur Standardkonfiguration der Anwendung passen:
 
-| Name                                                                                  | Description                                                                        |
-|---------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| [RabbitMQ](https://start.ktor.io/p/io.github.damirdenis-tudor/server-rabbitmq)        | Adds RabbitMQ support to your application                                          |
-| [Content Negotiation](https://start.ktor.io/p/io.ktor/server-content-negotiation)     | Provides automatic content conversion according to Content-Type and Accept headers |
-| [kotlinx.serialization](https://start.ktor.io/p/io.ktor/server-kotlinx-serialization) | Handles JSON serialization using kotlinx.serialization library                     |
+   ```dotenv
+   RABBITMQ_DEFAULT_USER=user
+   RABBITMQ_DEFAULT_PASS=password
+   ```
 
-## Building & Running
+2. Starte RabbitMQ im Projektverzeichnis:
 
-To build or run the project, use one of the following tasks:
+   ```bash
+   docker compose -f docker/docker-compose.yaml up -d
+   ```
 
-| Task              | Description       |
-|-------------------|-------------------|
-| `./gradlew test`  | Run the tests     |
-| `./gradlew build` | Build the project |
-| `./gradlew run`   | Run the server    |
+3. Starte die Anwendung:
 
-If the server starts successfully, you'll see the following output:
+   ```bash
+   ./gradlew run
+   ```
 
+   Unter Windows verwende `gradlew.bat run`. Der Server läuft auf `http://localhost:8080`; die RabbitMQ-Verwaltungsoberfläche ist unter `http://localhost:15672` erreichbar.
+
+Zum Stoppen von RabbitMQ: `docker compose -f docker/docker-compose.yaml down`.
+
+## Verwendung
+
+`GET /shipping/{times}` startet die Veröffentlichung von `{times}` Nachrichten. Beispiel:
+
+```http
+GET http://localhost:8080/shipping/3
 ```
-2024-12-04 14:32:45.584 [main] INFO  Application - Application started in 0.303 seconds.
-2024-12-04 14:32:45.682 [main] INFO  Application - Responding at http://0.0.0.0:8080
+
+Die Nachrichten enthalten fortlaufende IDs ab `0` und Namen wie `SKU-0`:
+
+```json
+{"id": 0, "name": "SKU-0"}
 ```
+
+Die Antwort `200 OK` wird unabhängig vom Abschluss der asynchronen Veröffentlichung zurückgegeben. Eine Beispielanfrage liegt in `request/SendShipping.http`.
+
+## Konfiguration
+
+In `src/main/resources/application.yaml` stehen der HTTP-Port, die RabbitMQ-Verbindungsadresse und die Consumer-Einstellung. Standardmäßig verbindet sich die Anwendung mit `amqp://user:password@localhost:5672`; der Consumer ist deaktiviert. Setze `consumer.enabled` auf `true`, um empfangene Nachrichten im Anwendungslog auszugeben. Der Consumer verwendet automatische Bestätigung (`autoAck`).
+
+Die Anwendung richtet den Direct Exchange `shipping-exchange`, die Queue `shipping-queue` und den Routing Key `shipping-key` ein. Zusätzlich sind der Dead-Letter Exchange `dlx`, die Queue `dlq` und der Routing Key `dlq-dlx` konfiguriert.
+
+Die angegebenen Zugangsdaten sind nur für die lokale Entwicklung gedacht und sollten für andere Umgebungen angepasst werden.
+
+## Build und Tests
+
+```bash
+./gradlew build
+./gradlew test
+```
+
+Unter Windows entsprechend `gradlew.bat build` und `gradlew.bat test` verwenden.
