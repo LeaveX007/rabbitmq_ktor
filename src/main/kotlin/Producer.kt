@@ -18,10 +18,10 @@ fun Application.configureProducer() {
                 val times = call.parameters["times"]!!.toInt()
                 val scope = CoroutineScope(Dispatchers.Default)
                 scope.launch {
-                    repeat(times) { repeat ->
+                    repeat(times) { index ->
                         basicPublish {
-                            exchange = "shipping-exchange"
-                            routingKey = "shipping-key"
+                            exchange = RabbitmqNames.SHIPPING_EXCHANGE
+                            routingKey = RabbitmqNames.SHIPPING_KEY
                             properties = basicProperties {
                                 correlationId = "jetbrains"
                                 type = "plugin"
@@ -29,8 +29,8 @@ fun Application.configureProducer() {
                             }
                             message {
                                 ItemModel(
-                                    id = repeat,
-                                    name = "SKU-$repeat"
+                                    id = index,
+                                    name = "SKU-$index"
                                 )
                             }
                         }

@@ -26,15 +26,15 @@ fun Application.configureRabbitmq() {
 
     rabbitmq {
         queueBind {
-            queue = "dlq"
-            exchange = "dlx"
-            routingKey = "dlq-dlx"
+            queue = RabbitmqNames.DEAD_LETTER_QUEUE
+            exchange = RabbitmqNames.DEAD_LETTER_EXCHANGE
+            routingKey = RabbitmqNames.DEAD_LETTER_KEY
             exchangeDeclare {
-                exchange = "dlx"
+                exchange = RabbitmqNames.DEAD_LETTER_EXCHANGE
                 type = "direct"
             }
             queueDeclare {
-                queue = "dlq"
+                queue = RabbitmqNames.DEAD_LETTER_QUEUE
                 durable = true
             }
         }
@@ -42,18 +42,18 @@ fun Application.configureRabbitmq() {
 
     rabbitmq {
         queueBind {
-            queue = "shipping-queue"
-            exchange = "shipping-exchange"
-            routingKey = "shipping-key"
+            queue = RabbitmqNames.SHIPPING_QUEUE
+            exchange = RabbitmqNames.SHIPPING_EXCHANGE
+            routingKey = RabbitmqNames.SHIPPING_KEY
             exchangeDeclare {
-                exchange = "shipping-exchange"
+                exchange = RabbitmqNames.SHIPPING_EXCHANGE
                 type = "direct"
             }
             queueDeclare {
-                queue = "shipping-queue"
+                queue = RabbitmqNames.SHIPPING_QUEUE
                 arguments = mapOf(
-                    "x-dead-letter-exchange" to "dlx",
-                    "x-dead-letter-routing-key" to "dlq-dlx"
+                    "x-dead-letter-exchange" to RabbitmqNames.DEAD_LETTER_EXCHANGE,
+                    "x-dead-letter-routing-key" to RabbitmqNames.DEAD_LETTER_KEY
                 )
             }
         }

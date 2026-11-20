@@ -21,7 +21,7 @@ fun Application.configureConsumer() {
         rabbitmq {
             basicConsume {
                 autoAck = true
-                queue = "shipping-queue"
+                queue = RabbitmqNames.SHIPPING_QUEUE
                 dispatcher = Dispatchers.rabbitMQ
                 coroutinePollSize = 100
 
