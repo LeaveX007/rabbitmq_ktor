@@ -4,7 +4,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardOpenOption
 
-class LogSerializer(private val path: Path) {
+class EventSerializer(private val path: Path) {
     private val eventIds = if (Files.exists(path)) {
         Files.readAllLines(path).toHashSet()
     } else {
