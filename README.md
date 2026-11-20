@@ -46,7 +46,9 @@ Die Nachrichten enthalten fortlaufende IDs ab `0` und Namen wie `SKU-0`:
 {"id": 0, "name": "SKU-0"}
 ```
 
-Die Antwort `200 OK` wird unabhängig vom Abschluss der asynchronen Veröffentlichung zurückgegeben. Eine Beispielanfrage liegt in `request/SendShipping.http`.
+Die Antwort `200 OK` wird unabhängig vom Abschluss der asynchronen Veröffentlichung zurückgegeben.
+
+In `request/SendShipping.http` liegen ausführbare Beispielanfragen für 10, 100, 1.000 und 10.000 Nachrichten. Sie rufen alle denselben Endpunkt mit unterschiedlichen Werten für `times` auf und sind durch `###` getrennt.
 
 ## Konfiguration
 
