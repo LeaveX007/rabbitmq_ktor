@@ -11,4 +11,4 @@ rabbitmq:
   url: amqp://user:password@localhost:5672
   name: "My Rabbit"
 consumer:
-  enabled: true
+  enabled: false
