@@ -1,4 +1,7 @@
-### GET request to example server
-GET http://127.0.0.1:8080/shipping/10000
-
+GET http://127.0.0.1:8080/shipping/10
 ###
+GET http://127.0.0.1:8080/shipping/100
+###
+GET http://127.0.0.1:8080/shipping/1000
+###
+GET http://127.0.0.1:8080/shipping/10000
