@@ -14,7 +14,7 @@ fun Application.configureConsumer() {
         log.info("RabbitMQ consumer is disabled")
         return
     }
-    val eventLog = EventSerializer(Path.of("C:/temp/processed-events.txt"))
+    val eventLog = ProcessedEventStore(Path.of("C:/temp/processed-events.txt"))
     log.info("Consumer | Wartet auf ${RabbitmqNames.SHIPPING_QUEUE} | Event-IDs werden im Arbeitsspeicher gespeichert")
     routing {
         rabbitmq {
