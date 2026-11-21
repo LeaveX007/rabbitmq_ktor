@@ -30,12 +30,12 @@ fun Application.configureConsumer() {
                     } else {
                         log.info("Consumer | Duplikat Uebersprungen (Event-ID bekannt) | ${item.body.name} | Event-ID ${item.body.eventId}")
                     }
+                }
 
-                    deliverFailureCallback { message ->
-                        log.info(
-                            "Received undeliverable message (deserialization failed): ${message.body.toString(Charsets.UTF_8)}"
-                        )
-                    }
+                deliverFailureCallback { message ->
+                    log.info(
+                        "Received undeliverable message (deserialization failed): ${message.body.toString(Charsets.UTF_8)}"
+                    )
                 }
             }
         }
