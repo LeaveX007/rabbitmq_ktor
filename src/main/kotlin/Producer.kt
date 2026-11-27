@@ -45,8 +45,8 @@ fun Application.configureProducer() {
                             }
                         }
                     }
-                    call.respond(HttpStatusCode.OK)
                 }
+                call.respond(HttpStatusCode.OK)
             }
         }
     }
